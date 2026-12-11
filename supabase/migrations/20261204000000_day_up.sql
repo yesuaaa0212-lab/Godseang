@@ -12,7 +12,7 @@ create table if not exists public.daily_records (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   record_date date not null,
-  category text not null check (category in ('sleep', 'wake', 'reading', 'study', 'exercise', 'meal', 'screen_time')),
+  category text not null,
   data jsonb not null default '{}'::jsonb,
   is_public boolean not null default true,
   created_at timestamptz not null default now(),
